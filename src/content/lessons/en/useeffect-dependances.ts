@@ -20,10 +20,12 @@ export const useeffectDependances: LessonContent = {
         "`[]` empty: the effect runs once after the component mounts. Ideal for loading initial data or creating a subscription.",
         "`[val1, val2]`: the effect re-runs every time `val1` or `val2` changes. React compares by reference (`Object.is`).",
         "Omitted: the effect runs after every render. Almost always a bug — avoid.",
+        "Important: `useEffect` (and all React hooks) only work in **Client Components**. Any component using `useState` or `useEffect` must have `\"use client\"` at the top of the file. The `fetch` in this example runs in the **browser**, not on the server.",
       ],
       codeExample: {
         language: "tsx",
-        code: `import { useState, useEffect } from "react"
+        code: `"use client"
+import { useState, useEffect } from "react"
 
 function UserProfile({ userId }: { userId: string }) {
   const [user, setUser] = useState<User | null>(null)

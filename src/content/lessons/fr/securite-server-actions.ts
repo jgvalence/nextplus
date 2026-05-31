@@ -11,6 +11,7 @@ export const securiteServerActions: LessonContent = {
         "Le code d'une Server Action s'exécute côté serveur, mais elle est appelable par n'importe quelle requête HTTP POST — pas seulement depuis votre formulaire React.",
         "Un attaquant peut découvrir l'URL d'une Server Action (elle est dans le bundle JavaScript) et l'appeler directement avec `fetch` ou `curl`.",
         "Conséquence : **chaque** Server Action qui lit ou modifie des données doit vérifier la session et les autorisations, même si elle n'est utilisée que dans une page protégée.",
+        "C'est aussi pourquoi le paramètre `data` doit toujours être typé `unknown`, jamais avec le type inféré par Zod. Les types TypeScript n'existent qu'à la compilation — à l'exécution, n'importe qui peut envoyer `{ content: null }` ou `{ userId: '99' }` peu importe ce que TypeScript déclare. `safeParse` est la seule garantie réelle.",
       ],
     },
     {
@@ -157,6 +158,7 @@ export async function login(
     },
   ],
   commonMistakes: [
+    "Typer le paramètre `data` avec le type Zod inféré (`z.infer<typeof schema>`) — cela donne une fausse sécurité. Les types n'existent pas à l'exécution : un appelant peut envoyer n'importe quoi. Toujours `data: unknown` + `safeParse`.",
     "Faire confiance à un `userId` venant du formulaire — toujours lire l'ID depuis `session.user.id`.",
     "Vérifier la session dans le composant mais pas dans la Server Action — le composant est côté client, l'action peut être appelée directement.",
     "Supposer que la protection CSRF de Next.js suffit — elle protège contre les requêtes cross-origin, pas contre les appels directs d'un attaquant authentifié.",

@@ -53,29 +53,36 @@ function ProductList({ products }: { products: Product[] }) {
       ],
       codeExample: {
         language: "tsx",
-        code: `import { useCallback, useState } from "react"
+        code: `import { memo, useCallback, useState } from "react"
 
 function Parent() {
   const [count, setCount] = useState(0)
+  const [text, setText] = useState("") // ← state unrelated to Child
 
-  // Without useCallback: new reference every render → Child re-renders needlessly
-  // With useCallback: stable reference → Child only re-renders when count changes
+  // Without useCallback: typing in the input re-renders Parent
+  //   → new reference → memo sees a change → Child re-renders needlessly
+  // With useCallback: handleClick keeps the same reference as long as count doesn't change
+  //   → memo blocks Child re-render when typing in the input
   const handleClick = useCallback(() => {
     console.log("count:", count)
   }, [count])
 
   return (
     <>
+      <input value={text} onChange={e => setText(e.target.value)} />
       <button onClick={() => setCount(c => c + 1)}>+1</button>
       <Child onClick={handleClick} />
     </>
   )
 }
 
-// Child only re-renders if its props actually change
 const Child = memo(function Child({ onClick }: { onClick: () => void }) {
+  console.log("Child rendered") // visible in the browser console
   return <button onClick={onClick}>Action</button>
-})`,
+})
+
+// Without useCallback — console shows "Child rendered" on every keystroke
+// With useCallback  — console shows "Child rendered" only when count changes`,
       },
     },
     {

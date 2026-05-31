@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getOptionalSession, isAuthConfigured } from "@/lib/optional-auth";
-import { getModulesWithLessonCounts } from "@/services/modules";
 import { buttonVariants } from "@/components/ui/button";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locales";
@@ -17,7 +16,6 @@ export async function AppShell({
 }) {
   const session = await getOptionalSession();
   const dictionary = await getDictionary(locale);
-  const modules = getModulesWithLessonCounts(locale);
   const authConfigured = isAuthConfigured();
   const primaryLinks = [
     { href: `/${locale}`, label: dictionary.shell.home, icon: "home" as const },
@@ -37,12 +35,6 @@ export async function AppShell({
       icon: "academy" as const,
     },
   ];
-  const sidebarModules = modules.map((module) => ({
-    href: `/${locale}/modules/${module.slug}`,
-    title: module.title,
-    lessonCount: module.lessonCount,
-  }));
-
   return (
     <div className="min-h-screen bg-background">
       <a
@@ -51,11 +43,7 @@ export async function AppShell({
       >
         Aller au contenu principal
       </a>
-      <CollapsibleSidebar
-        primaryLinks={primaryLinks}
-        modules={sidebarModules}
-        pathLabel={dictionary.shell.path}
-      />
+      <CollapsibleSidebar primaryLinks={primaryLinks} />
 
       <div className="transition-[padding] lg:pl-72 peer-data-[collapsed=true]:lg:pl-20">
         <header className="border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">

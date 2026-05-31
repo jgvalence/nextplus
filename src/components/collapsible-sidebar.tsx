@@ -19,22 +19,12 @@ type PrimaryLink = {
   icon: "home" | "modules" | "dashboard" | "academy";
 };
 
-type ModuleLink = {
-  href: string;
-  title: string;
-  lessonCount: number;
-};
-
 type CollapsibleSidebarProps = {
   primaryLinks: PrimaryLink[];
-  modules: ModuleLink[];
-  pathLabel: string;
 };
 
 export function CollapsibleSidebar({
   primaryLinks,
-  modules,
-  pathLabel,
 }: CollapsibleSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
@@ -102,29 +92,6 @@ export function CollapsibleSidebar({
         })}
       </nav>
 
-      <div className="border-t p-4">
-        {!collapsed ? (
-          <>
-            <p className="mb-3 px-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {pathLabel}
-            </p>
-            <div className="space-y-1">
-              {modules.map((module) => (
-                <Link
-                  key={module.href}
-                  href={module.href}
-                  className="block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                >
-                  <span className="block font-medium">{module.title}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {module.lessonCount} leçons
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </>
-        ) : null}
-      </div>
     </aside>
   );
 }
