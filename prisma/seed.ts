@@ -69,6 +69,13 @@ const modules = [
         summary: "Comprendre comment les routes deviennent visibles dans l'application.",
         position: 2,
       },
+      {
+        slug: "route-handlers",
+        title: "Route Handlers",
+        summary:
+          "Créer des endpoints HTTP avec route.ts : GET, POST, DELETE, params dynamiques, webhooks et quand choisir un Route Handler plutôt qu'une Server Action.",
+        position: 3,
+      },
     ],
   },
   {
@@ -125,6 +132,34 @@ const modules = [
           "Comprendre comment React mémorise l'état local, déclenche les re-renders et éviter les pièges courants.",
         position: 1,
       },
+      {
+        slug: "useeffect-dependances",
+        title: "useEffect — effets et dépendances",
+        summary:
+          "Synchroniser un composant avec l'extérieur : tableau de dépendances, cleanup et pièges à éviter.",
+        position: 2,
+      },
+      {
+        slug: "usememo-usecallback",
+        title: "useMemo et useCallback — mémoïsation",
+        summary:
+          "Mémoïser les calculs coûteux et stabiliser les références de fonctions pour éviter les re-renders en cascade.",
+        position: 3,
+      },
+      {
+        slug: "useref-dom",
+        title: "useRef — DOM et valeurs persistantes",
+        summary:
+          "Accéder à un élément DOM et stocker des valeurs entre les rendus sans déclencher de re-render.",
+        position: 4,
+      },
+      {
+        slug: "hooks-personnalises",
+        title: "Hooks personnalisés",
+        summary:
+          "Extraire et réutiliser de la logique d'état dans des hooks sur-mesure, avec des exemples concrets.",
+        position: 5,
+      },
     ],
   },
   {
@@ -140,6 +175,20 @@ const modules = [
         summary:
           "Invalider le cache Next.js après une mutation avec `revalidatePath` et `revalidateTag`.",
         position: 1,
+      },
+      {
+        slug: "gestion-erreurs-server-actions",
+        title: "Gestion des erreurs et retours structurés",
+        summary:
+          "Retourner des objets d'erreur structurés depuis une Server Action et les afficher dans le formulaire avec useActionState.",
+        position: 2,
+      },
+      {
+        slug: "securite-server-actions",
+        title: "Sécurité des Server Actions",
+        summary:
+          "Vérifier la session, l'ownership et protéger contre les abus avec le rate limiting — ordre canonique de défense.",
+        position: 3,
       },
     ],
   },
@@ -164,6 +213,13 @@ const modules = [
           "Écrire des requêtes CRUD typées avec `findMany`, `create`, `update`, `upsert`, `include` et `select`.",
         position: 2,
       },
+      {
+        slug: "migrations-prisma",
+        title: "Migrations Prisma",
+        summary:
+          "Créer, appliquer et gérer les migrations de schéma : cycle de vie, migrations destructives et déploiement en production.",
+        position: 3,
+      },
     ],
   },
   {
@@ -180,6 +236,20 @@ const modules = [
           "Comprendre ce qu'est un schéma Zod, comment parser et valider des données, et inférer les types TypeScript automatiquement.",
         position: 1,
       },
+      {
+        slug: "zod-transformations",
+        title: "Transformations, coercions et refinements",
+        summary:
+          "Convertir des valeurs après validation avec `.transform()`, coercer les champs de formulaire et ajouter des règles custom avec `.refine()` et `.superRefine()`.",
+        position: 2,
+      },
+      {
+        slug: "zod-avance",
+        title: "Zod avancé — composition et inférence",
+        summary:
+          "`z.infer` vs `z.input`, dériver des schémas avec `.partial()`, `.omit()`, `.extend()`, unions discriminées et schémas récursifs.",
+        position: 3,
+      },
     ],
   },
   {
@@ -188,7 +258,29 @@ const modules = [
     description:
       "Créer des formulaires performants avec React Hook Form : enregistrement des champs, validation avec Zod, gestion des erreurs et soumission vers une Server Action.",
     position: 8,
-    lessons: [],
+    lessons: [
+      {
+        slug: "introduction-rhf",
+        title: "React Hook Form — les fondamentaux",
+        summary:
+          "Comprendre pourquoi RHF évite les re-renders pendant la frappe, et maîtriser useForm, register, handleSubmit et formState.",
+        position: 1,
+      },
+      {
+        slug: "validation-zod-rhf",
+        title: "Validation avec Zod et zodResolver",
+        summary:
+          "Brancher un schéma Zod sur RHF avec zodResolver, afficher les erreurs par champ et partager le schéma entre client et serveur.",
+        position: 2,
+      },
+      {
+        slug: "rhf-server-action",
+        title: "Soumettre vers une Server Action",
+        summary:
+          "Connecter React Hook Form à une Server Action via useActionState, gérer les erreurs serveur dans le formulaire et réinitialiser après succès.",
+        position: 3,
+      },
+    ],
   },
   {
     slug: "state-management",
@@ -203,6 +295,20 @@ const modules = [
         summary:
           "Cadre de décision pour choisir entre useState, Zustand, TanStack Query et URL state selon la nature et la portée de l'état.",
         position: 1,
+      },
+      {
+        slug: "zustand-pratique",
+        title: "Zustand en pratique",
+        summary:
+          "Créer un store, utiliser des sélecteurs précis, gérer des actions asynchrones et persister l'état avec le middleware persist.",
+        position: 2,
+      },
+      {
+        slug: "tanstack-query-pratique",
+        title: "TanStack Query en pratique",
+        summary:
+          "useQuery pour les lectures, useMutation pour les mutations, invalidation du cache et mise à jour optimiste.",
+        position: 3,
       },
     ],
   },
@@ -219,6 +325,13 @@ const modules = [
         summary:
           "Configurer Auth.js v5, accéder à la session depuis n'importe quel contexte serveur et protéger les pages et Server Actions.",
         position: 1,
+      },
+      {
+        slug: "middleware-nextjs",
+        title: "Middleware et protection des routes",
+        summary:
+          "Configurer le middleware Next.js pour protéger les routes, détecter la locale et gérer les redirections avec callbackUrl.",
+        position: 2,
       },
     ],
   },
@@ -267,6 +380,13 @@ const modules = [
         summary:
           "Comprendre et corriger hydration mismatch, cache stale, appel Prisma depuis le client, et les pièges des directives \"use client\" / \"use server\".",
         position: 1,
+      },
+      {
+        slug: "outils-debug-nextjs",
+        title: "Outils de debug",
+        summary:
+          "React DevTools, Network tab, Prisma query logs et mode inspect — chaque outil pour son domaine.",
+        position: 2,
       },
     ],
   },

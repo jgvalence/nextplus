@@ -22,6 +22,23 @@ import { commonNextjsErrors } from "./erreurs-frequentes-nextjs";
 import { integratingAiNextjs } from "./integrer-ia-nextjs";
 import { accessibilityNextjs } from "./accessibilite-nextjs";
 import { seoMetadataNextjs } from "./seo-metadata-nextjs";
+import { introductionRhf } from "./introduction-rhf";
+import { validationZodRhf } from "./validation-zod-rhf";
+import { rhfServerAction } from "./rhf-server-action";
+import { useeffectDependances } from "./useeffect-dependances";
+import { usememoUsecallback } from "./usememo-usecallback";
+import { userefDom } from "./useref-dom";
+import { hooksPersonnalises } from "./hooks-personnalises";
+import { gestionErreursServerActions } from "./gestion-erreurs-server-actions";
+import { securiteServerActions } from "./securite-server-actions";
+import { zodTransformations } from "./zod-transformations";
+import { zodAvance } from "./zod-avance";
+import { zustandPratique } from "./zustand-pratique";
+import { tanstackQueryPratique } from "./tanstack-query-pratique";
+import { middlewareNextjs } from "./middleware-nextjs";
+import { migrationsPrisma } from "./migrations-prisma";
+import { outilsDebugNextjs } from "./outils-debug-nextjs";
+import { routeHandlers } from "./route-handlers";
 import type { LessonContent } from "../types";
 
 export const lessonContentBySlug: Record<string, LessonContent> = {
@@ -49,4 +66,21 @@ export const lessonContentBySlug: Record<string, LessonContent> = {
   [testerServerActions.slug]: testerServerActions,
   [testerComposantsReact.slug]: testerComposantsReact,
   [testsE2ePlaywright.slug]: testsE2ePlaywright,
+  [introductionRhf.slug]: introductionRhf,
+  [validationZodRhf.slug]: validationZodRhf,
+  [rhfServerAction.slug]: rhfServerAction,
+  [useeffectDependances.slug]: useeffectDependances,
+  [usememoUsecallback.slug]: usememoUsecallback,
+  [userefDom.slug]: userefDom,
+  [hooksPersonnalises.slug]: hooksPersonnalises,
+  [gestionErreursServerActions.slug]: gestionErreursServerActions,
+  [securiteServerActions.slug]: securiteServerActions,
+  [zodTransformations.slug]: zodTransformations,
+  [zodAvance.slug]: zodAvance,
+  [zustandPratique.slug]: zustandPratique,
+  [tanstackQueryPratique.slug]: tanstackQueryPratique,
+  [middlewareNextjs.slug]: middlewareNextjs,
+  [migrationsPrisma.slug]: migrationsPrisma,
+  [outilsDebugNextjs.slug]: outilsDebugNextjs,
+  [routeHandlers.slug]: routeHandlers,
 };
