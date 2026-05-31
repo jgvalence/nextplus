@@ -1,0 +1,1 @@
+-- No-op after consolidating the PostgreSQL initial schema.

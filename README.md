@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next+ — Plateforme d'apprentissage Next.js
 
-## Getting Started
+Plateforme personnelle de progression sur Next.js 15 — contenu structuré en modules, suivi de progression, quiz, et intégration de cours Anthropic Academy.
 
-First, run the development server:
+## Stack technique
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 15** — App Router, Server Components, Server Actions
+- **TypeScript** — typage strict end-to-end
+- **Prisma 7** — ORM TypeScript-first, SQLite via libSQL adapter
+- **next-auth v5** — authentification JWT (GitHub OAuth)
+- **TanStack Query v5** — cache et synchronisation des données côté client
+- **Zustand** — état UI partagé
+- **shadcn/ui + Tailwind CSS v4** — design system cohérent avec tokens sémantiques
+- **Zod v4** — validation côté client et serveur
+- **React Hook Form** — formulaires typés
+
+## Fonctionnalités
+
+- **14 modules Next.js** couvrant App Router, Server Components, data fetching, auth, optimisation, déploiement
+- **Suivi de progression** par leçon avec persistance en base
+- **Favoris** par leçon
+- **Quiz interactifs** avec révélation progressive des réponses
+- **Checklist personnalisée** par leçon
+- **Export PDF** des leçons
+- **Section Academy** — référencement des cours Anthropic (Skilljar)
+- **Bilingue FR / EN** — routes localisées `/{lang}/...`
+- **Thème clair / sombre**
+- **Sidebar collapsible** avec navigation persistante
+
+## Architecture
+
+```
+src/
+├── app/[lang]/          # Routes localisées (fr, en)
+├── components/          # Composants métier
+├── components/ui/       # Primitives shadcn/ui
+├── actions/             # Server Actions (mutations)
+├── content/             # Contenu statique des cours
+├── i18n/                # Dictionnaires de traduction
+├── lib/                 # Prisma, auth, utils
+└── store/               # Zustand stores
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Data flow :** Server Components → Prisma direct. Client Components → TanStack Query → Server Actions → Prisma → SQLite.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Démarrage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Installer les dépendances
+npm install
 
-## Learn More
+# Configurer l'environnement
+cp .env.example .env.local
+# Renseigner DATABASE_URL et AUTH_SECRET
 
-To learn more about Next.js, take a look at the following resources:
+# Initialiser la base de données
+npx prisma migrate dev
+npx prisma db seed
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Lancer le serveur de développement
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Variables d'environnement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | URL SQLite — ex. `file:./dev.db` |
+| `AUTH_SECRET` | Secret JWT — `openssl rand -base64 32` |
+| `AUTH_GITHUB_ID` | GitHub OAuth App ID |
+| `AUTH_GITHUB_SECRET` | GitHub OAuth App Secret |
