@@ -25,6 +25,7 @@ model User {
   checklistItemStatuses UserChecklistItem[]
   personalNotes         PersonalNote[]
   quizAttempts          QuizAttempt[]
+  externalCourseProgress ExternalCourseProgress[]
   createdAt             DateTime            @default(now())
   updatedAt             DateTime            @updatedAt
 }
@@ -141,6 +142,25 @@ model QuizAttempt {
 enum ChecklistStatus {
   UNDERSTOOD
   REVIEW
+}
+
+enum ExternalCourseStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model ExternalCourseProgress {
+  id         String               @id @default(cuid())
+  userId     String
+  courseSlug String
+  status     ExternalCourseStatus @default(NOT_STARTED)
+  note       String?
+  user       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+
+  @@unique([userId, courseSlug])
 }
 
 model UserChecklistItem {

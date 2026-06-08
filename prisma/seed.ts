@@ -333,6 +333,13 @@ const modules = [
           "Configurer le middleware Next.js pour protéger les routes, détecter la locale et gérer les redirections avec callbackUrl.",
         position: 2,
       },
+      {
+        slug: "autorisation-roles",
+        title: "Autorisation — rôles et ownership",
+        summary:
+          "Ajouter des rôles au modèle User, les propager dans le JWT, protéger les routes admin dans le middleware et vérifier rôle et ownership dans les Server Actions.",
+        position: 3,
+      },
     ],
   },
   {
@@ -435,6 +442,113 @@ const modules = [
         summary:
           "Définir des métadonnées statiques et dynamiques avec generateMetadata, configurer Open Graph, générer robots.txt, sitemap.xml et données structurées JSON-LD.",
         position: 1,
+      },
+    ],
+  },
+  {
+    slug: "claude-code-ia",
+    title: "Claude Code & IA",
+    description:
+      "Maîtriser les outils Claude Code, concevoir des systèmes IA robustes et développer des workflows de développement augmentés par l'IA.",
+    position: 18,
+    lessons: [
+      {
+        slug: "architecture-ia",
+        title: "Architecture des systèmes IA",
+        summary:
+          "Comprendre les quatre composants fondamentaux d'un système IA : LLM, outils, contexte et mémoire à long terme.",
+        position: 1,
+      },
+      {
+        slug: "organiser-skills-claude-code",
+        title: "Organiser ses Skills Claude Code",
+        summary:
+          "Créer et structurer des fichiers Skill réutilisables, choisir la bonne portée (projet vs utilisateur) et nommer ses commandes slash.",
+        position: 2,
+      },
+      {
+        slug: "ecrire-claude-md",
+        title: "Écrire un bon CLAUDE.md",
+        summary:
+          "Structurer la mémoire procédurale du projet : directive @import, règles non-négociables et ce qui ne doit pas y figurer.",
+        position: 3,
+      },
+      {
+        slug: "patterns-mcp",
+        title: "Patterns MCP",
+        summary:
+          "Choisir entre serveur MCP, Server Action et tool use direct selon le déclencheur et la réutilisabilité attendue.",
+        position: 4,
+      },
+      {
+        slug: "claude-comme-reviewer",
+        title: "Claude comme reviewer",
+        summary:
+          "Construire des prompts de review efficaces, structurer le cycle code → review → correction et choisir l'angle selon l'objectif.",
+        position: 5,
+      },
+      {
+        slug: "settings-json-claude",
+        title: ".claude/settings.json",
+        summary:
+          "Pré-approuver les commandes sûres, configurer les hooks PostToolUse et gérer la portée projet vs utilisateur.",
+        position: 6,
+      },
+      {
+        slug: "gerer-contexte-conversations",
+        title: "Gérer le contexte et les conversations",
+        summary:
+          "Appliquer la règle 'une tâche = une conversation', maintenir CLAUDE.md et todo.md pour la persistance entre sessions.",
+        position: 7,
+      },
+      {
+        slug: "choisir-son-modele",
+        title: "Choisir son modèle",
+        summary:
+          "Comprendre la famille Claude (Haiku/Sonnet/Opus), leurs différences de coût et de capacité, et comment router les requêtes selon le cas d'usage.",
+        position: 8,
+      },
+      {
+        slug: "structurer-system-prompt",
+        title: "Structurer un system prompt",
+        summary:
+          "Utiliser les balises XML pour séparer contexte, instructions et exemples, et éviter les formulations contre-productives sur Claude 4.x.",
+        position: 9,
+      },
+      {
+        slug: "concevoir-agent-simple",
+        title: "Concevoir un agent simple",
+        summary:
+          "Implémenter la boucle agent (appel → outil → résultat → recommencer) et comprendre comment le tableau de messages constitue la mémoire.",
+        position: 10,
+      },
+      {
+        slug: "prompt-caching",
+        title: "Prompt caching",
+        summary:
+          "Réduire les coûts de 90% sur les portions répétées grâce à cache_control, et calculer le ROI pour son cas d'usage.",
+        position: 11,
+      },
+      {
+        slug: "tool-use-function-calling",
+        title: "Tool use / function calling",
+        summary:
+          "Définir des outils avec leur JSON Schema, gérer le parallel tool use, et comprendre la différence entre tool use direct et MCP.",
+        position: 12,
+      },
+      {
+        slug: "subagents-delegation",
+        title: "Subagents et délégation",
+        summary:
+          "Déléguer des sous-tâches indépendantes à des subagents, les paralléliser avec Promise.all, et optimiser le coût en tokens.",
+        position: 13,
+      },
+      {
+        slug: "few-shot-hallucinations",
+        title: "Few-shot et réduire les hallucinations",
+        summary:
+          "Calibrer le format de sortie avec des exemples few-shot et ancrer le modèle dans des faits fournis pour minimiser les hallucinations.",
+        position: 14,
       },
     ],
   },

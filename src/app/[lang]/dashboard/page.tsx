@@ -10,6 +10,8 @@ import { getUserProgressStats } from "@/services/progress";
 import { getUserFavoriteLessons } from "@/services/favorites";
 import { getUserPersonalNotes } from "@/services/notes";
 import { getRecentQuizAttempts } from "@/services/quiz-attempts";
+import { getExternalCourseProgressSummary } from "@/services/external-course-progress";
+import { getExternalCourses } from "@/content/external-courses";
 import { getAllLessonContents } from "@/content/lessons";
 import { getCourseModules } from "@/content/courses";
 
@@ -42,8 +44,9 @@ export default async function DashboardPage(
   );
   const lessonContents = getAllLessonContents(lang);
   const courseModules = getCourseModules(lang);
+  const externalCourses = getExternalCourses(lang);
 
-  const [reviewItems, progressStats, favoriteLessons, personalNotes, recentQuizAttempts] =
+  const [reviewItems, progressStats, favoriteLessons, personalNotes, recentQuizAttempts, externalProgress] =
     session?.user?.id
       ? await Promise.all([
           getReviewChecklistItems(session.user.id),
@@ -51,8 +54,9 @@ export default async function DashboardPage(
           getUserFavoriteLessons(session.user.id),
           getUserPersonalNotes(session.user.id),
           getRecentQuizAttempts(session.user.id),
+          getExternalCourseProgressSummary(session.user.id),
         ])
-      : [[], { completedCount: 0 }, [], [], []];
+      : [[], { completedCount: 0 }, [], [], [], []];
 
   const localizedReviewItems = reviewItems
     .map((reviewItem) => {
@@ -105,6 +109,10 @@ export default async function DashboardPage(
           quizTitle: "Historique des quiz",
           quizEmpty: "Aucune tentative de quiz pour le moment.",
           quizAttempt: "Tentative",
+          academyTitle: "Anthropic Academy",
+          academyInProgress: "En cours",
+          academyCompleted: "Terminé",
+          academyEmpty: "Aucun cours Anthropic commencé pour le moment.",
           localTitle: "Mode local sans compte",
           localDescription:
             "Le site reste consultable sans authentification. La connexion sera utile plus tard pour enregistrer la progression, les favoris et les quiz.",
@@ -127,6 +135,10 @@ export default async function DashboardPage(
           quizTitle: "Quiz history",
           quizEmpty: "No quiz attempts yet.",
           quizAttempt: "Attempt",
+          academyTitle: "Anthropic Academy",
+          academyInProgress: "In progress",
+          academyCompleted: "Completed",
+          academyEmpty: "No Anthropic courses started yet.",
           localTitle: "Local mode without an account",
           localDescription:
             "The site remains usable without authentication. Sign-in will matter later for saving progress, favorites, and quizzes.",
@@ -288,6 +300,39 @@ export default async function DashboardPage(
               </ul>
             </section>
           ) : null}
+
+          <section className="rounded-2xl border bg-card p-6">
+            <h2 className="text-xl font-semibold">{copy.academyTitle}</h2>
+            {externalProgress.length > 0 ? (
+              <ul className="mt-4 space-y-2">
+                {externalProgress.map((entry) => {
+                  const course = externalCourses.find((c) => c.slug === entry.courseSlug);
+                  if (!course) return null;
+                  return (
+                    <li
+                      key={entry.courseSlug}
+                      className="flex items-center justify-between rounded-xl border p-4 text-sm"
+                    >
+                      <span className="font-medium">{course.title}</span>
+                      <span
+                        className={
+                          entry.status === "COMPLETED"
+                            ? "text-emerald-600 dark:text-emerald-400"
+                            : "text-amber-600 dark:text-amber-400"
+                        }
+                      >
+                        {entry.status === "COMPLETED"
+                          ? copy.academyCompleted
+                          : copy.academyInProgress}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{copy.academyEmpty}</p>
+            )}
+          </section>
         </>
       ) : null}
 

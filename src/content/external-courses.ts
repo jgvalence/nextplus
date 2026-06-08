@@ -1,5 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 
+export type ExternalCourseStatus = "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+
 export type ExternalCourseCategory =
   | "Fondations"
   | "API"

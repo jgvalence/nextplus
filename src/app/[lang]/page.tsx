@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getModulesWithLessonCounts } from "@/services/modules";
+import { getExternalCourses } from "@/content/external-courses";
 import { buttonVariants } from "@/components/ui/button";
 import { hasLocale } from "@/i18n/locales";
 
@@ -27,6 +28,7 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
     (total, module) => total + module.lessonCount,
     0,
   );
+  const academyCourses = getExternalCourses(lang);
   const copy =
     lang === "fr"
       ? {
@@ -38,6 +40,9 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
           dashboard: "Ouvrir le dashboard",
           progress: "Programme disponible",
           lessons: "leçons de départ",
+          academyLabel: "Anthropic Academy",
+          academyDescription: `${academyCourses.length} cours officiels · 3 phases · Gratuits avec certificat`,
+          academyCta: "Voir l'Academy",
         }
       : {
           eyebrow: "Interactive courses",
@@ -48,6 +53,9 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
           dashboard: "Open dashboard",
           progress: "Available program",
           lessons: "starter lessons",
+          academyLabel: "Anthropic Academy",
+          academyDescription: `${academyCourses.length} official courses · 3 phases · Free with certificate`,
+          academyCta: "Go to Academy",
         };
 
   return (
@@ -84,6 +92,23 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">
           {modules.length} modules · {lessonCount} {copy.lessons}
         </h2>
+      </section>
+
+      <section className="rounded-2xl border bg-card p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-muted-foreground">
+              {copy.academyLabel}
+            </p>
+            <p className="text-sm text-muted-foreground">{copy.academyDescription}</p>
+          </div>
+          <Link
+            href={`/${lang}/academy`}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            {copy.academyCta}
+          </Link>
+        </div>
       </section>
     </div>
   );

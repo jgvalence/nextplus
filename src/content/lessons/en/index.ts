@@ -39,6 +39,21 @@ import { middlewareNextjs } from "./middleware-nextjs";
 import { migrationsPrisma } from "./migrations-prisma";
 import { outilsDebugNextjs } from "./outils-debug-nextjs";
 import { routeHandlers } from "./route-handlers";
+import { autorisationRoles } from "./autorisation-roles";
+import { architectureIa } from "./architecture-ia";
+import { organiserSkillsClaudeCode } from "./organiser-skills-claude-code";
+import { ecrireClaudeMd } from "./ecrire-claude-md";
+import { patternsMcp } from "./patterns-mcp";
+import { claudeCommeReviewer } from "./claude-comme-reviewer";
+import { settingsJsonClaude } from "./settings-json-claude";
+import { gererContexteConversations } from "./gerer-contexte-conversations";
+import { choisirSonModele } from "./choisir-son-modele";
+import { structurerSystemPrompt } from "./structurer-system-prompt";
+import { concevoirAgentSimple } from "./concevoir-agent-simple";
+import { promptCaching } from "./prompt-caching";
+import { toolUseFunctionCalling } from "./tool-use-function-calling";
+import { subagentsDelegation } from "./subagents-delegation";
+import { fewShotHallucinations } from "./few-shot-hallucinations";
 import type { LessonContent } from "../types";
 
 export const lessonContentBySlug: Record<string, LessonContent> = {
@@ -83,4 +98,19 @@ export const lessonContentBySlug: Record<string, LessonContent> = {
   [migrationsPrisma.slug]: migrationsPrisma,
   [outilsDebugNextjs.slug]: outilsDebugNextjs,
   [routeHandlers.slug]: routeHandlers,
+  [autorisationRoles.slug]: autorisationRoles,
+  [architectureIa.slug]: architectureIa,
+  [organiserSkillsClaudeCode.slug]: organiserSkillsClaudeCode,
+  [ecrireClaudeMd.slug]: ecrireClaudeMd,
+  [patternsMcp.slug]: patternsMcp,
+  [claudeCommeReviewer.slug]: claudeCommeReviewer,
+  [settingsJsonClaude.slug]: settingsJsonClaude,
+  [gererContexteConversations.slug]: gererContexteConversations,
+  [choisirSonModele.slug]: choisirSonModele,
+  [structurerSystemPrompt.slug]: structurerSystemPrompt,
+  [concevoirAgentSimple.slug]: concevoirAgentSimple,
+  [promptCaching.slug]: promptCaching,
+  [toolUseFunctionCalling.slug]: toolUseFunctionCalling,
+  [subagentsDelegation.slug]: subagentsDelegation,
+  [fewShotHallucinations.slug]: fewShotHallucinations,
 };
